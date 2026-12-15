@@ -185,6 +185,18 @@
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
     }
 
+    .step-indicator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
     .row-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -245,13 +257,40 @@
       color: #fff;
     }
 
+    /* STEP 2 LOBBY VIEW */
+    #step-2-lobby { display: none; }
+
+    .profile-summary-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      padding: 11px 14px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+    }
+
+    .edit-profile-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--accent);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
     .lobby-section {
       background: var(--input-bg);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 15px;
+      padding: 16px;
       margin-bottom: 16px;
-      display: none;
     }
 
     .lobby-title {
@@ -269,26 +308,37 @@
       justify-content: space-between;
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border);
-      padding: 11px 13px;
+      padding: 12px 14px;
       border-radius: 9px;
-      margin-bottom: 8px;
+      margin-bottom: 9px;
       cursor: pointer;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
+      transition: all 0.15s;
     }
+
+    .table-option:hover { border-color: #64748b; }
 
     .table-option.selected-room {
       border-color: var(--success);
-      background: rgba(16, 185, 129, 0.13);
+      background: rgba(16, 185, 129, 0.14);
     }
 
     .seat-pill {
       background: rgba(16, 185, 129, 0.2);
       color: var(--success);
-      padding: 4px 9px;
+      padding: 4px 10px;
       border-radius: 12px;
       font-size: 0.76rem;
       font-weight: 700;
       white-space: nowrap;
+    }
+
+    .other-rooms-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(255,255,255,0.08);
     }
 
     .checkbox-group {
@@ -534,7 +584,7 @@
           <span class="pill-tag">Members Only</span>
         </div>
         <p class="subtitle">
-          Break the 250-person crowd. Join an open 4-person English speaking table or host your own scheduled session.
+          Break the 250-person crowd. Enter your details to see active open tables matching your level and interest, or host a new session.
         </p>
 
         <div class="invite-box">
@@ -551,7 +601,9 @@
       </div>
 
       <div class="sidebar-footer">
-        <strong>How it works:</strong> Pick your topic, join an existing open schedule or create a new one, and meet via instant Jitsi video room.
+        <strong>2-Step Matching:</strong><br/>
+        Step 1: Enter your details &amp; interest.<br/>
+        Step 2: Browse live open rooms or create your own schedule.
       </div>
     </aside>
 
@@ -564,78 +616,100 @@
 
       <!-- JOIN TAB -->
       <div id="join-tab">
-        <div class="row-2">
-          <div class="form-group">
-            <label for="userName">Full Name</label>
-            <input type="text" id="userName" placeholder="e.g., Deniz Kaya" />
-          </div>
-          <div class="form-group">
-            <label for="userContact">WhatsApp (+90...) or @Telegram</label>
-            <input type="text" id="userContact" placeholder="+90 5XX XXX XX XX" />
-          </div>
-        </div>
+        
+        <!-- ADIM 1: BİLGİ GİRİŞİ VE TERCİH -->
+        <div id="step-1-profile">
+          <div class="step-indicator">Step 1 of 2 — Your Details &amp; Topic Preference</div>
 
-        <div class="row-2">
-          <div class="form-group">
-            <label for="userEmail">Email Address</label>
-            <input type="email" id="userEmail" placeholder="name@example.com" />
-          </div>
-          <div class="form-group">
-            <label for="userLevel">Speaking Comfort Level</label>
-            <select id="userLevel" onchange="updateAvailableTables()">
-              <option value="Confidence Builder (A2-B1)">Confidence Builder (A2–B1)</option>
-              <option value="Fluent & Conversational (B2+)">Fluent & Conversational (B2+)</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label>1. Pick Your Primary Focus / Interest</label>
-          <div class="topics-grid" id="topicsGrid">
-            <button type="button" class="topic-btn" data-topic="IELTS / TOEFL / YDS">🎓 IELTS / TOEFL / YDS</button>
-            <button type="button" class="topic-btn" data-topic="Cinema & Series">🎬 Cinema & Series</button>
-            <button type="button" class="topic-btn" data-topic="History & Culture">🏛️ History & Culture</button>
-            <button type="button" class="topic-btn" data-topic="Tech & AI">🤖 Tech & AI</button>
-            <button type="button" class="topic-btn" data-topic="Books & Philosophy">📚 Books & Philosophy</button>
-            <button type="button" class="topic-btn" data-topic="Travel & Lifestyle">✈️ Travel & Lifestyle</button>
-            <button type="button" class="topic-btn" data-topic="Business & Economy">📈 Business & Economy</button>
-          </div>
-        </div>
-
-        <!-- DYNAMIC LOBBY -->
-        <div class="lobby-section" id="lobbySection">
-          <div class="lobby-title">2. Choose an Open Table or Start a New One</div>
-          <div id="openTablesContainer"></div>
-
-          <div class="table-option selected-room" id="optionNewTable" onclick="selectTableChoice('NEW')">
-            <div>
-              <strong>➕ Create a New 4-Person Table</strong><br/>
-              <span style="font-size: 0.78rem; color: var(--muted);">Set the first session date & time below</span>
+          <div class="row-2">
+            <div class="form-group">
+              <label for="userName">Full Name</label>
+              <input type="text" id="userName" placeholder="e.g., Deniz Kaya" />
             </div>
-            <span class="seat-pill" style="background: rgba(56,189,248,0.2); color: var(--accent);">1/4 Host</span>
+            <div class="form-group">
+              <label for="userContact">WhatsApp (+90...) or @Telegram</label>
+              <input type="text" id="userContact" placeholder="+90 5XX XXX XX XX" />
+            </div>
           </div>
 
-          <div id="newDateTimeBox" style="margin-top: 12px;">
-            <label for="sessionDateTime">First Session Date & Time</label>
-            <input type="datetime-local" id="sessionDateTime" />
+          <div class="row-2">
+            <div class="form-group">
+              <label for="userEmail">Email Address</label>
+              <input type="email" id="userEmail" placeholder="name@example.com" />
+            </div>
+            <div class="form-group">
+              <label for="userLevel">Speaking Comfort Level</label>
+              <select id="userLevel">
+                <option value="Confidence Builder (A2-B1)">Confidence Builder (A2–B1)</option>
+                <option value="Fluent & Conversational (B2+)">Fluent & Conversational (B2+)</option>
+              </select>
+            </div>
           </div>
+
+          <div class="form-group">
+            <label>Pick Your Primary Focus / Interest</label>
+            <div class="topics-grid" id="topicsGrid">
+              <button type="button" class="topic-btn" data-topic="IELTS / TOEFL / YDS">🎓 IELTS / TOEFL / YDS</button>
+              <button type="button" class="topic-btn" data-topic="Cinema & Series">🎬 Cinema & Series</button>
+              <button type="button" class="topic-btn" data-topic="History & Culture">🏛️ History & Culture</button>
+              <button type="button" class="topic-btn" data-topic="Tech & AI">🤖 Tech & AI</button>
+              <button type="button" class="topic-btn" data-topic="Books & Philosophy">📚 Books & Philosophy</button>
+              <button type="button" class="topic-btn" data-topic="Travel & Lifestyle">✈️ Travel & Lifestyle</button>
+              <button type="button" class="topic-btn" data-topic="Business & Economy">📈 Business & Economy</button>
+            </div>
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="englishConfirm" />
+            <label for="englishConfirm" style="font-weight: 400; margin: 0;">
+              I commit to speaking <strong>only in English</strong> and attending the scheduled session responsibly.
+            </label>
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="privacyConsent" />
+            <label for="privacyConsent" style="font-weight: 400; margin: 0;">
+              <strong>Privacy &amp; Data Processing Consent (KVKK / GDPR):</strong> I explicitly consent to my name, email, and contact handle being processed and stored on cloud infrastructure (Google Sheets) by the Table4Four organizers for community management and table matching, and shared strictly with my 3 assigned tablemates. I understand I can remove my active entry anytime via "Leave This Table".
+            </label>
+          </div>
+
+          <button class="submit-btn" id="findTablesBtn" onclick="goToStep2Lobby()">Continue: See Available Tables →</button>
         </div>
 
-        <div class="checkbox-group">
-          <input type="checkbox" id="englishConfirm" />
-          <label for="englishConfirm" style="font-weight: 400; margin: 0;">
-            I commit to speaking <strong>only in English</strong> and attending the scheduled session responsibly.
-          </label>
+        <!-- ADIM 2: CANLI AKTİF ODALAR LİSTESİ -->
+        <div id="step-2-lobby">
+          <div class="step-indicator">Step 2 of 2 — Active Rooms You Can Join</div>
+
+          <div class="profile-summary-bar">
+            <div>
+              <strong id="summaryName">User</strong> • <span id="summaryTopic" style="color: var(--accent);">Topic</span> (<span id="summaryLevel">Level</span>)
+            </div>
+            <button type="button" class="edit-profile-btn" onclick="backToStep1()">← Edit Details</button>
+          </div>
+
+          <div class="lobby-section">
+            <div class="lobby-title" id="lobbyListHeading">Available Open Tables</div>
+            <div id="openTablesContainer"></div>
+
+            <div class="table-option selected-room" id="optionNewTable" onclick="selectTableChoice('NEW')">
+              <div>
+                <strong>➕ Create a New 4-Person Table</strong><br/>
+                <span style="font-size: 0.78rem; color: var(--muted);">None of the times fit? Start a fresh table and set the date &amp; time below</span>
+              </div>
+              <span class="seat-pill" style="background: rgba(56,189,248,0.2); color: var(--accent);">1/4 Host</span>
+            </div>
+
+            <div id="newDateTimeBox" style="margin-top: 12px;">
+              <label for="sessionDateTime">First Session Date &amp; Time</label>
+              <input type="datetime-local" id="sessionDateTime" />
+            </div>
+
+            <div class="other-rooms-note" id="otherRoomsNote" style="display: none;"></div>
+          </div>
+
+          <button class="submit-btn" id="joinSubmitBtn" onclick="submitJoin()">Confirm &amp; Enter Selected Table</button>
         </div>
 
-        <div class="checkbox-group">
-          <input type="checkbox" id="privacyConsent" />
-          <label for="privacyConsent" style="font-weight: 400; margin: 0;">
-            <strong>Privacy &amp; Data Processing Consent (KVKK / GDPR):</strong> I explicitly consent to my name, email, and contact handle being processed and stored on cloud infrastructure (Google Sheets) by the Table4Four organizers for community management and table matching, and shared strictly with my 3 assigned tablemates. I understand I can remove my active entry anytime via "Leave This Table".
-          </label>
-        </div>
-
-        <button class="submit-btn" id="joinSubmitBtn" onclick="submitJoin()">Verify & Enter Table</button>
       </div>
 
       <!-- CHECK TAB -->
@@ -706,61 +780,123 @@
   let currentSummaryText = "";
   let activeUserEmail = "";
 
-  window.addEventListener('DOMContentLoaded', fetchOpenTables);
+  document.querySelectorAll('.topic-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.topic-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedTopic = btn.getAttribute('data-topic');
+    });
+  });
 
-  async function fetchOpenTables() {
+  async function goToStep2Lobby() {
+    const inviteCode = document.getElementById('inviteCode').value.trim();
+    const name = document.getElementById('userName').value.trim();
+    const contact = document.getElementById('userContact').value.trim();
+    const email = document.getElementById('userEmail').value.trim().toLowerCase();
+    const level = document.getElementById('userLevel').value;
+    const englishOk = document.getElementById('englishConfirm').checked;
+    const consentOk = document.getElementById('privacyConsent').checked;
+
+    if (!inviteCode) {
+      alert("Please enter the Community Invite Code shared in our group.");
+      return;
+    }
+    if (name.length < 3 || !name.includes(" ")) {
+      alert("Please enter your real Full Name (First and Last Name) to keep the community authentic.");
+      return;
+    }
+    if (contact.length < 5) {
+      alert("Please enter a valid WhatsApp number (+90...) or Telegram @username.");
+      return;
+    }
+    if (!email || !email.includes("@")) {
+      alert("Please enter a valid email address.");
+      return;
+    }
+    if (!selectedTopic) {
+      alert("Please pick a primary focus/interest before continuing.");
+      return;
+    }
+    if (!englishOk || !consentOk) {
+      alert("Please accept both the English-only rule and the Data Processing Consent checkbox.");
+      return;
+    }
+
+    const btn = document.getElementById('findTablesBtn');
+    btn.disabled = true;
+    btn.innerText = "Loading active rooms...";
+
     try {
       const response = await fetch(SCRIPT_URL, {
         method: "POST",
         body: JSON.stringify({ action: "list_open" })
       });
       const result = await response.json();
-      if (result.status === "ok") {
-        cachedOpenTables = result.openTables || [];
-        updateAvailableTables();
-      }
+      cachedOpenTables = (result.status === "ok" && result.openTables) ? result.openTables : [];
     } catch (e) {
-      console.log("Lobby fetch skipped or offline.");
+      cachedOpenTables = [];
+    } finally {
+      btn.disabled = false;
+      btn.innerText = "Continue: See Available Tables →";
     }
+
+    // Özet çubuğunu doldur ve Adım 2'yi aç
+    document.getElementById('summaryName').innerText = name;
+    document.getElementById('summaryTopic').innerText = selectedTopic;
+    document.getElementById('summaryLevel').innerText = level;
+
+    renderLobbyOptions(selectedTopic, level);
+
+    document.getElementById('step-1-profile').style.display = 'none';
+    document.getElementById('step-2-lobby').style.display = 'block';
   }
 
-  document.querySelectorAll('.topic-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.topic-btn').forEach(b => b.classList.remove('selected'));
-      btn.classList.add('selected');
-      selectedTopic = btn.getAttribute('data-topic');
-      document.getElementById('lobbySection').style.display = 'block';
-      updateAvailableTables();
-    });
-  });
+  function backToStep1() {
+    document.getElementById('step-2-lobby').style.display = 'none';
+    document.getElementById('step-1-profile').style.display = 'block';
+  }
 
-  function updateAvailableTables() {
-    if (!selectedTopic) return;
-    const level = document.getElementById('userLevel').value;
-    const matching = cachedOpenTables.filter(t => t.topic === selectedTopic && t.level === level);
+  function renderLobbyOptions(topic, level) {
+    const matching = cachedOpenTables.filter(t => t.topic === topic && t.level === level);
+    const otherTopicsCount = cachedOpenTables.filter(t => !(t.topic === topic && t.level === level)).length;
+
+    const headingEl = document.getElementById('lobbyListHeading');
     const container = document.getElementById('openTablesContainer');
     container.innerHTML = "";
 
-    matching.forEach(t => {
-      const formattedDate = formatNiceDate(t.sessionDateTime);
-      const div = document.createElement('div');
-      div.className = 'table-option';
-      div.id = 'opt_' + t.tableId;
-      div.onclick = () => selectTableChoice(t.tableId);
-      div.innerHTML = `
-        <div>
-          <strong>${t.tableId}</strong><br/>
-          <span style="font-size: 0.78rem; color: #cbd5e1;">📅 ${formattedDate}</span>
-        </div>
-        <span class="seat-pill">${t.filledCount} / 4 Filled</span>
-      `;
-      container.appendChild(div);
-    });
-
     if (matching.length > 0) {
+      headingEl.innerText = `Active Open Tables for ${topic} (${matching.length} available)`;
+      matching.forEach(t => {
+        const formattedDate = formatNiceDate(t.sessionDateTime);
+        const div = document.createElement('div');
+        div.className = 'table-option';
+        div.id = 'opt_' + t.tableId;
+        div.onclick = () => selectTableChoice(t.tableId);
+        div.innerHTML = `
+          <div>
+            <strong>${t.tableId}</strong><br/>
+            <span style="font-size: 0.8rem; color: #cbd5e1;">📅 ${formattedDate}</span>
+          </div>
+          <span class="seat-pill">${t.filledCount} / 4 Filled — Join</span>
+        `;
+        container.appendChild(div);
+      });
       selectTableChoice(matching[0].tableId);
     } else {
+      headingEl.innerText = `No Open Tables Yet for ${topic} (${level})`;
+      container.innerHTML = `
+        <div style="font-size: 0.84rem; color: var(--muted); margin-bottom: 10px; padding: 8px 10px; background: rgba(255,255,255,0.02); border-radius: 8px;">
+          Be the first to start a table in this category! Other group members will see your scheduled time and join you.
+        </div>`;
       selectTableChoice('NEW');
+    }
+
+    const otherNoteEl = document.getElementById('otherRoomsNote');
+    if (otherTopicsCount > 0) {
+      otherNoteEl.style.display = 'block';
+      otherNoteEl.innerText = `💡 Tip: There are also ${otherTopicsCount} open table(s) in other topics/levels if you ever want to switch your preference.`;
+    } else {
+      otherNoteEl.style.display = 'none';
     }
   }
 
@@ -812,37 +948,15 @@
     const email = document.getElementById('userEmail').value.trim().toLowerCase();
     const level = document.getElementById('userLevel').value;
     const sessionDateTime = document.getElementById('sessionDateTime').value;
-    const englishOk = document.getElementById('englishConfirm').checked;
-    const consentOk = document.getElementById('privacyConsent').checked;
 
-    if (!inviteCode) {
-      alert("Please enter the Community Invite Code shared in our group.");
-      return;
-    }
-    if (name.length < 3 || !name.includes(" ")) {
-      alert("Please enter your real Full Name (First and Last Name) to keep the community authentic.");
-      return;
-    }
-    if (contact.length < 5) {
-      alert("Please enter a valid WhatsApp number (+90...) or Telegram @username.");
-      return;
-    }
-    if (!email || !email.includes("@") || !selectedTopic) {
-      alert("Please enter a valid email and select an interest.");
-      return;
-    }
     if (selectedTableChoice === "NEW" && !sessionDateTime) {
       alert("Please pick a Date & Time for your new table's first session.");
-      return;
-    }
-    if (!englishOk || !consentOk) {
-      alert("Please accept both the English-only rule and the Data Processing Consent checkbox.");
       return;
     }
 
     const btn = document.getElementById('joinSubmitBtn');
     btn.disabled = true;
-    btn.innerText = "Verifying & securing your seat...";
+    btn.innerText = "Securing your seat...";
 
     try {
       const response = await fetch(SCRIPT_URL, {
@@ -870,13 +984,13 @@
         renderTable(result.table, "Seat Reserved! 🎉", true);
       } else {
         alert("Notice: " + result.message);
-        fetchOpenTables();
+        goToStep2Lobby();
       }
     } catch (err) {
       alert("Connection error. Please check your internet or Script URL.");
     } finally {
       btn.disabled = false;
-      btn.innerText = "Verify & Enter Table";
+      btn.innerText = "Confirm & Enter Selected Table";
     }
   }
 
