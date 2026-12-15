@@ -221,12 +221,8 @@
 
     .topics-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 9px;
-    }
-
-    @media (max-width: 640px) {
-      .topics-grid { grid-template-columns: 1fr 1fr; }
     }
 
     .topic-btn {
@@ -400,11 +396,18 @@
     .debate-box {
       background: rgba(255, 255, 255, 0.04);
       border-left: 3px solid var(--accent);
-      padding: 13px 15px;
-      border-radius: 6px;
+      padding: 14px 16px;
+      border-radius: 8px;
       margin: 14px 0;
-      font-size: 0.92rem;
-      line-height: 1.5;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .debate-prompts-text {
+      display: block;
+      margin-top: 6px;
+      white-space: pre-line;
+      color: #e2e8f0;
     }
 
     .squad-box {
@@ -587,8 +590,9 @@
         </div>
 
         <div class="form-group">
-          <label>1. Pick Your Primary Interest</label>
+          <label>1. Pick Your Primary Focus / Interest</label>
           <div class="topics-grid" id="topicsGrid">
+            <button type="button" class="topic-btn" data-topic="IELTS / TOEFL / YDS">🎓 IELTS / TOEFL / YDS</button>
             <button type="button" class="topic-btn" data-topic="Cinema & Series">🎬 Cinema & Series</button>
             <button type="button" class="topic-btn" data-topic="History & Culture">🏛️ History & Culture</button>
             <button type="button" class="topic-btn" data-topic="Tech & AI">🤖 Tech & AI</button>
@@ -627,7 +631,7 @@
         <div class="checkbox-group">
           <input type="checkbox" id="privacyConsent" />
           <label for="privacyConsent" style="font-weight: 400; margin: 0;">
-            <strong>Privacy &amp; Data Processing Consent (KVKK / GDPR):</strong> I explicitly consent to my name, email, and contact handle being processed and stored on cloud infrastructure by the Table4Four organizers for community management and table matching, and shared strictly with my 3 assigned tablemates. I understand I can remove my active entry anytime via "Leave This Table".
+            <strong>Privacy &amp; Data Processing Consent (KVKK / GDPR):</strong> I explicitly consent to my name, email, and contact handle being processed and stored on cloud infrastructure (Google Sheets) by the Table4Four organizers for community management and table matching, and shared strictly with my 3 assigned tablemates. I understand I can remove my active entry anytime via "Leave This Table".
           </label>
         </div>
 
@@ -656,7 +660,7 @@
     </div>
 
     <div class="mail-notice-banner" id="mailNoticeBanner">
-      ✉️ <strong>Confirmation &amp; Calendar Invite Sent!</strong> We have emailed your Jitsi room link, debate topic, and a one-click calendar invite to <strong id="sentEmailDisplay">your email</strong>. (Please check your spam/promotions folder if you don't see it within a minute.)
+      ✉️ <strong>Confirmation &amp; Calendar Invite Sent!</strong> We have emailed your Jitsi room link, session guide, and a one-click calendar invite to <strong id="sentEmailDisplay">your email</strong>. (Please check your spam/promotions folder if you don't see it within a minute.)
     </div>
 
     <div class="pod-card">
@@ -672,8 +676,8 @@
       </div>
       
       <div class="debate-box">
-        <strong style="color: var(--accent); font-size: 0.8rem; text-transform: uppercase;">Session 1 Icebreaker / Debate Topic:</strong><br/>
-        <span id="debateText" style="font-style: italic; display: block; margin-top: 4px;"></span>
+        <strong style="color: var(--accent); font-size: 0.8rem; text-transform: uppercase;">Session 1 Speaking Prompts &amp; Discussion Guide:</strong>
+        <span id="debateText" class="debate-prompts-text"></span>
       </div>
 
       <div class="squad-box">
@@ -789,7 +793,7 @@
     const toCalStr = (d) => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
 
     const title = encodeURIComponent(`Table4Four English Session — ${table.topic} (${table.tableId})`);
-    const details = encodeURIComponent(`Jitsi Video Room: ${table.jitsiUrl}\n\nDebate Topic: "${table.debate}"\n\nRule: 100% English only!`);
+    const details = encodeURIComponent(`Jitsi Video Room: ${table.jitsiUrl}\n\nSession Guide:\n${table.debate}\n\nRule: 100% English only!`);
     const location = encodeURIComponent(table.jitsiUrl);
     return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${toCalStr(startObj)}/${toCalStr(endObj)}&details=${details}&location=${location}`;
   }
@@ -945,7 +949,7 @@
     document.getElementById('podLevelDisplay').innerText = table.level;
     document.getElementById('podTopic').innerText = table.topic;
     document.getElementById('podSchedule').innerText = `📅 First Session: ${niceDate}`;
-    document.getElementById('debateText').innerText = `"${table.debate}"`;
+    document.getElementById('debateText').innerText = table.debate;
     document.getElementById('meetUrl').href = table.jitsiUrl;
 
     const calBtn = document.getElementById('calUrl');
@@ -986,7 +990,7 @@
       }
     }
 
-    currentSummaryText = `Table4Four — ${table.tableId} (${table.topic})\n📅 Date & Time: ${niceDate}\n🔗 Jitsi Room: ${table.jitsiUrl}\n💬 Debate Starter: "${table.debate}"\n👥 Members: ${table.members.join(' | ')}`;
+    currentSummaryText = `Table4Four — ${table.tableId} (${table.topic})\n📅 Date & Time: ${niceDate}\n🔗 Jitsi Room: ${table.jitsiUrl}\n💬 Session Guide:\n${table.debate}\n👥 Members: ${table.members.join(' | ')}`;
 
     document.getElementById('main-screen').style.display = 'none';
     document.getElementById('result-screen').style.display = 'block';
@@ -994,7 +998,7 @@
 
   function copyPodDetails() {
     navigator.clipboard.writeText(currentSummaryText).then(() => {
-      alert("Table date/time, Jitsi link, debate topic, and member contacts copied!");
+      alert("Table date/time, Jitsi link, discussion prompts, and member contacts copied!");
     });
   }
 </script>
